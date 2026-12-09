@@ -62,7 +62,10 @@ a{color:inherit}a:hover{opacity:.85}
 .rv.in{opacity:1;transform:none}
 .pf-card.rv.in:hover{transform:translateY(-10px)}
 .shot-step{padding:22px 0}
-@media (min-width:821px){.shot-step{padding:64px 0;transition:opacity .5s ease}
+@media (min-width:821px){.shot-step{padding:0;min-height:62vh;align-items:center;transition:opacity .5s ease}
+.shot-step:last-child{margin-bottom:14vh}
+#results{--L-aImg:min(680px,76vh)}
+#results div[style*="--L-pImgOrder"]{top:12vh!important}
 .scroll-shots .shot-step{opacity:.4}.scroll-shots .shot-step.on{opacity:1}
 .scroll-shots .pf-shot{animation:none;opacity:0;clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path .9s cubic-bezier(.65,0,.2,1),opacity .4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .scroll-shots .pf-shot.on{opacity:1;clip-path:inset(0 0 0 0);transform:none;z-index:1}
