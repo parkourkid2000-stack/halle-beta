@@ -182,6 +182,26 @@ var HL_TO='https://formsubmit.co/ajax/hallemski@gmail.com';
 window.hlSend=function(data){data._template='table';data._captcha='false';
  return fetch(HL_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'send failed');return j})})};
 
+var ef=document.getElementById('event-form');
+if(ef){var es=document.getElementById('ev-status'),eb=document.getElementById('ev-send'),ebH=eb.innerHTML,ed=document.getElementById('ev-date'),eh=document.getElementById('ev-hint');
+ var td=new Date();ed.min=td.toISOString().slice(0,10);
+ ed.addEventListener('change',function(){if(!ed.value){eh.textContent='';return}var w=Math.round((new Date(ed.value)-new Date(ed.min))/6048e5);
+  if(w<0){eh.textContent='';return}var pick=w<9?'6-week':(w<14?'12-week':'16-week');
+  eh.textContent='That’s about '+w+' week'+(w===1?'':'s')+' away'+(w<6?'. Short and focused, we can still make a real difference.':', so a '+pick+' plan would fit nicely.');
+  if(w>=0){var pv=w<9?'6 weeks':(w<14?'12 weeks':'16 weeks');var r=ef.querySelector('[name=plan][value="'+pv+'"]');if(r&&!ef.querySelector('[name=plan]:checked'))r.checked=true}});
+ ef.addEventListener('submit',function(e){e.preventDefault()});
+ eb.addEventListener('click',function(){
+  var v=function(id){return document.getElementById(id).value.trim()},nm=v('ev-name'),em=v('ev-email');
+  if(ef.querySelector('[name=_honey]').value)return;
+  var evt=(ef.querySelector('[name=event]:checked')||{}).value;
+  if(!evt||!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){es.style.color='#FFB4A6';es.textContent='Pick what you’re getting ready for, and add your first name and a valid email so I can reply.';return}
+  var goals=[].map.call(ef.querySelectorAll('[name=goals]:checked'),function(x){return x.value}).join(', ');
+  eb.disabled=true;eb.textContent='Sending…';es.textContent='';
+  window.hlSend({_subject:'Event plan enquiry from '+nm+' ('+evt+')',_replyto:em,'First name':nm,'Email':em,'Mobile':v('ev-mobile')||'(not given)','Getting ready for':evt,'Date':ed.value||'(not given)','Plan length':(ef.querySelector('[name=plan]:checked')||{}).value||'(not chosen)','Wants to feel':goals||'(none picked)','About it':v('ev-story')||'(nothing added)','Injuries or anything to know':v('ev-injuries')||'(none given)'}).then(function(){
+   ef.innerHTML='<p style="margin:0;font-size:15px;color:#E3C9B0">Sent.</p><h2 class="qg-q" style="font-size:var(--L-qQ)">Thanks, '+nm.replace(/[<>&"]/g,'')+'. Your '+evt.toLowerCase()+' plan starts here.</h2><p class="qg-hint">That has come straight to me. I’ll be in touch soon to chat it through. No pressure, no commitment.</p>';
+  },function(){eb.disabled=false;eb.innerHTML=ebH;es.style.color='#FFB4A6';es.innerHTML='That did not send. Please try again, or email me at <a href="mailto:hallemski@gmail.com" style="color:#F4F1EA">hallemski@gmail.com</a>.'});
+ });
+}
 var cf=document.getElementById('contact-form');
 if(cf){var cs=document.getElementById('cf-status'),cb=document.getElementById('cf-send'),cbHtml=cb.innerHTML;
  cf.addEventListener('submit',function(e){e.preventDefault()});
