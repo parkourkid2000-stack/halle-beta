@@ -37,5 +37,12 @@ document.addEventListener('click',function(e){
  var m=document.querySelector('.mnav[open]');if(m&&(!e.target.closest('.mnav')||e.target.closest('.mnav a')))m.removeAttribute('open');
  var a=e.target.closest('.plan .tl');if(a){var s=document.querySelector('.enq select'),t=a.closest('.plan').querySelector('h3').textContent;if(s)s.value=t}
 });
+var dl;
+document.addEventListener('click',function(e){
+ var a=e.target.closest('.vd[data-reel]');if(!a||e.metaKey||e.ctrlKey||!window.HTMLDialogElement)return;e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='vm';dl.innerHTML='<div class="vmb"><a target="_blank" rel="noopener">Open in Instagram</a><button type="button">Close</button></div><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';document.body.appendChild(dl);
+  dl.addEventListener('click',function(x){if(x.target===dl||x.target.closest('button'))dl.close()});dl.addEventListener('close',function(){dl.querySelector('iframe').src='about:blank'})}
+ dl.setAttribute('aria-label',a.querySelector('b').textContent);dl.querySelector('a').href=a.href;var f=dl.querySelector('iframe');f.title=a.querySelector('b').textContent;f.src='https://www.instagram.com/reel/'+a.dataset.reel+'/embed/';dl.showModal();
+});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.querySelector('.mnav[open]');if(m)m.removeAttribute('open')}});
 })();
